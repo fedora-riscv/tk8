@@ -1,10 +1,18 @@
 %define majorver 8.6
 %define vers %{majorver}.16
 
+%ifarch riscv64
+# The debuginfo failed to read on riscv64
+# Disable automatic creation of compressed debug packages (dwz/debugedit)
+# This prevents the Bad string pointer index error.
+%define debug_package %{nil}
+%define __debug_install_post %{nil}
+%endif
+
 Summary: The graphical toolkit for the Tcl scripting language, version 8
 Name: tk8
 Version: %{vers}
-Release: 2%{?dist}
+Release: 2.rv64%{?dist}
 Epoch:   1
 License: TCL AND HPND-Pbmplus AND CC-BY-SA-3.0 AND MIT-open-group AND MIT
 URL: http://tcl.sourceforge.net
@@ -117,6 +125,9 @@ ln -s %{_bindir}/wish8 %{_bindir}/wish%{majorver} %{buildroot}%{_usr}/bin/
 %{_datadir}/tk%{majorver}/tkAppInit.c
 
 %changelog
+* Fri Nov 28 2025 Liu Yang <Yang.Liu.sn@gmail.com> - 1:8.6.16-2.rv64
+- Disable debuginfo packages for riscv64 while it caused built failed.
+
 * Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1:8.6.16-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
 
