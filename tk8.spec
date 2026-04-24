@@ -12,7 +12,7 @@
 Summary: The graphical toolkit for the Tcl scripting language, version 8
 Name: tk8
 Version: %{vers}
-Release: 1.rv64%{?dist}
+Release: 2.rv64%{?dist}
 Epoch:   1
 License: TCL AND HPND-Pbmplus AND CC-BY-SA-3.0 AND MIT-open-group AND MIT
 URL: http://tcl.sourceforge.net
@@ -125,8 +125,11 @@ ln -s %{_bindir}/wish8 %{_bindir}/wish%{majorver} %{buildroot}%{_usr}/bin/
 %{_datadir}/tk%{majorver}/tkAppInit.c
 
 %changelog
-* Fri Apr 24 2026 Liu Yang <yang.liu.sn@gmail.com> - 1:8.6.17-1.rv64
+* Fri Apr 24 2026 Liu Yang <yang.liu.sn@gmail.com> - 1:8.6.17-2.rv64
 - Disable debuginfo packages for riscv64 while it caused built failed.
+
+* Sat Jan 17 2026 Fedora Release Engineering <releng@fedoraproject.org> - 1:8.6.17-2
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_44_Mass_Rebuild
 
 * Mon Aug 25 2025 Jaroslav Škarvada  <jskarvad@redhat.com> - 1:8.6.17-1
 - New version
