@@ -1,5 +1,5 @@
 %define majorver 8.6
-%define vers %{majorver}.16
+%define vers %{majorver}.17
 
 %ifarch riscv64
 # The debuginfo failed to read on riscv64
@@ -12,7 +12,7 @@
 Summary: The graphical toolkit for the Tcl scripting language, version 8
 Name: tk8
 Version: %{vers}
-Release: 2.rv64%{?dist}
+Release: 1.rv64%{?dist}
 Epoch:   1
 License: TCL AND HPND-Pbmplus AND CC-BY-SA-3.0 AND MIT-open-group AND MIT
 URL: http://tcl.sourceforge.net
@@ -125,8 +125,12 @@ ln -s %{_bindir}/wish8 %{_bindir}/wish%{majorver} %{buildroot}%{_usr}/bin/
 %{_datadir}/tk%{majorver}/tkAppInit.c
 
 %changelog
-* Fri Nov 28 2025 Liu Yang <Yang.Liu.sn@gmail.com> - 1:8.6.16-2.rv64
+* Fri Apr 24 2026 Liu Yang <yang.liu.sn@gmail.com> - 1:8.6.17-1.rv64
 - Disable debuginfo packages for riscv64 while it caused built failed.
+
+* Mon Aug 25 2025 Jaroslav Škarvada  <jskarvad@redhat.com> - 1:8.6.17-1
+- New version
+  Related: rhbz#2386608
 
 * Fri Jul 25 2025 Fedora Release Engineering <releng@fedoraproject.org> - 1:8.6.16-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_43_Mass_Rebuild
